@@ -1,8 +1,8 @@
 const translations = {
     en: {
-        metaTitle: 'Arafat Thabet | Software Engineer',
+        metaTitle: 'Arafat Thabet · Software Engineer | Portfolio',
         metaDescription:
-            'Software Engineer building multi-tenant Laravel SaaS, Vue.js apps, and REST APIs for cloud business systems.',
+            'Arafat Thabet — Software Engineer building multi-tenant Laravel SaaS, Vue.js apps, and REST APIs. Sana\'a, Yemen · Remote.',
         skip: 'Skip to main content',
         navLabel: 'Primary',
         navMenu: 'Menu',
@@ -133,9 +133,9 @@ const translations = {
         langToggle: 'العربية',
     },
     ar: {
-        metaTitle: 'عرفات ثابت | مهندس برمجيات',
+        metaTitle: 'عرفات ثابت · مهندس برمجيات | معرض أعمال',
         metaDescription:
-            'مهندس برمجيات يبني SaaS متعدد المستأجرين على Laravel، تطبيقات Vue.js، وواجهات REST لأنظمة الأعمال السحابية.',
+            'عرفات ثابت — مهندس برمجيات يبني SaaS متعدد المستأجرين على Laravel، تطبيقات Vue.js، وواجهات REST. صنعاء، اليمن · عن بُعد.',
         skip: 'تخطي إلى المحتوى الرئيسي',
         navLabel: 'التنقل الرئيسي',
         navMenu: 'القائمة',
@@ -278,6 +278,22 @@ function applyTranslations(lang) {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
         metaDesc.setAttribute('content', dict.metaDescription);
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+        ogTitle.setAttribute('content', dict.metaTitle.replace(' | Portfolio', '').replace(' | معرض أعمال', ''));
+    }
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) {
+        ogDesc.setAttribute('content', dict.metaDescription);
+    }
+    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twitterTitle) {
+        twitterTitle.setAttribute('content', dict.metaTitle.replace(' | Portfolio', '').replace(' | معرض أعمال', ''));
+    }
+    const twitterDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twitterDesc) {
+        twitterDesc.setAttribute('content', dict.metaDescription);
     }
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
